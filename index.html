@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>Document</title>
+
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        body {
+            background-color: #f9fafb;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #323232;
+        }
+
+        nav ul {
+            max-width: 1100px;
+            margin: auto;
+            padding: 12px 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            list-style: none;
+        }
+
+        nav li {
+            list-style-type: none;
+            display: inline-flex;
+            padding: 1px;
+            border: 1px solid rgb(255, 255, 255);
+            border-radius: 4px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            padding: 5px 12px;
+        }
+
+        nav li:hover,
+        nav a:hover {
+            color: #323232;
+            background: rgb(255, 255, 255);
+        }
+
+        /* Sticky Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* Layout Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-alt {
+            background-color: #ffffff;
+            max-width: 100%;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            color: #111827;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto 3.5rem auto;
+            font-size: 1.125rem;
+        }
+
+        /* Hero Section */
+        #hero {
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        #hero p {
+            font-size: 1.25rem;
+            color: #4b5563;
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 0.875rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Grid Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: #4b5563;
+        }
+
+        /* About Split Layout */
+        .split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .placeholder-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+            height: 320px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-weight: 600;
+            border: 1px dashed #93c5fd;
+        }
+
+        /* Pricing Cards */
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            color: #111827;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #6b7280;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            color: #4b5563;
+            display: block;
+            border-radius: 0;
+        }
+
+        /* FAQ Details */
+        .faq-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        details {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            padding: 1.25rem;
+        }
+
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        details p {
+            margin-top: 1rem;
+            color: #4b5563;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input, textarea {
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+
+            section {
+                padding: 4rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#hero">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#core">SERVICES</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <h1>Build Faster With a Clean Single-Page Layout</h1>
+
+        <p>
+            Everything you need is contained within a single HTML file—responsive grids,
+            sticky navigation, smooth anchor scrolling, and zero external dependencies.
+        </p>
+
+        <a href="#contact" class="btn">Get Started Today</a>
+    </section>
+
+    <!-- Features Section -->
+    <div class="section-alt">
+        <section id="features">
+
+            <h2 id="core">Core Features</h2>
+
+            <p class="subtitle">
+                Designed for clarity, performance, and easy customization without needing external frameworks.
+            </p>
+
+            <div class="grid-3">
+
+                <div class="card">
+                    <h3>Zero Dependencies</h3>
+                    <p>
+                        Pure semantic HTML5 and CSS3 ensure instant load times and complete portability across any hosting environment.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Responsive Grid</h3>
+                    <p>
+                        Automatically adapts to desktop monitors, tablets, and mobile phones using modern CSS Grid and Flexbox rules.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Smooth Navigation</h3>
+                    <p>
+                        A sticky header paired with native CSS smooth scrolling lets visitors jump seamlessly between page sections.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+
+        <div class="split">
+
+            <div>
+                <h2 style="text-align: left;">About Our Approach</h2>
+
+                <p style="color: #4b5563; margin-bottom: 1rem;">
+                    Long-scroll single-page websites guide visitors through a clear narrative from top to bottom. Instead of forcing users to wait for multiple pages to load, all vital information sits in one cohesive flow.
+                </p>
+
+                <p style="color: #4b5563; margin-bottom: 1.5rem;">
+                    You can easily replace these placeholder blocks with your own copy, brand colors, product screenshots, or portfolio items.
+                </p>
+
+                <a href="#core" class="btn">Explore Services</a>
+            </div>
+
+            <div class="placeholder-box">
+                [ Image / Graphic Placeholder ]
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p class="subtitle">
+            Get in touch with us today.
+        </p>
+
+        <form class="contact-form">
+
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" rows="5" placeholder="Enter your message"></textarea>
+            </div>
+
+            <button type="submit" class="btn">Submit</button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright &copy; 2026 All Rights Reserved.</p>
+    </footer>
+
+
+</body>
+</html>
